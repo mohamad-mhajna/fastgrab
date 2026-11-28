@@ -18,6 +18,7 @@ How it works (zero dependencies):
 import ctypes
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -1168,6 +1169,21 @@ class App:
                     app.ext_seen = time.time()
                     return self._send(200, {"ok": True, "app": APP_NAME,
                                             "version": fastgrab.__version__})
+                m = re.fullmatch(r"/fonts/([a-z0-9-]+\.woff2)", u.path)
+                if m:                                    # the window's bundled fonts (IBM Plex)
+                    path = os.path.join(resource_dir(), "ui", "fonts", m.group(1))
+                    try:
+                        with open(path, "rb") as f:
+                            data = f.read()
+                    except OSError:
+                        return self._send(404, b"Not found", "text/plain")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "font/woff2")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("Cache-Control", "max-age=86400")
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
                 if u.path == "/":
                     if q.get("t", [""])[0] != app.token:
                         return self._send(403, b"Forbidden", "text/plain")

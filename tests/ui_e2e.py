@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 
 from playwright.sync_api import sync_playwright
@@ -82,6 +83,18 @@ def main():
                 "[...document.querySelectorAll('#rows .row')].filter(e=>!e.classList.contains('leaving') && e.offsetHeight>20).length")
             in_page = lambda: pg.evaluate("document.querySelectorAll('#rows .row').length")
             check("all 4 downloads listed at start", visible() == 4, visible())
+            loaded = pg.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family))")
+            check("bundled IBM Plex fonts load", any("Plex" in f for f in loaded), loaded)
+            def get(path):
+                try:
+                    with OPENER.open(base + path, timeout=5) as resp:
+                        return resp.status, resp.headers.get("Content-Type")
+                except urllib.error.HTTPError as e:
+                    return e.code, None
+            check("fonts are served", get("/fonts/plex-sans-400.woff2") == (200, "font/woff2"))
+            check("nothing else is served from there",
+                  get("/fonts/..%2Ffastgrab_app.py")[0] != 200 and get("/fonts/LICENSE-IBM-Plex.txt")[0] != 200
+                  and get("/fonts/missing.woff2")[0] == 404)
             expect = {"active": 0, "completed": 4, "stopped": 0, "video": 1, "audio": 1,
                       "archive": 0, "doc": 1, "app": 1}
             for f, n in expect.items():
