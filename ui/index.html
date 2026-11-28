@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>FastGrab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.5' fill='%234c8dff'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='white'/%3E%3Crect x='7' y='14' width='13' height='4' rx='2' fill='white'/%3E%3Crect x='7' y='20' width='8' height='4' rx='2' fill='white'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Plex";src:url(/fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+2000-22FF}
 @font-face{font-family:"Plex";src:url(/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
@@ -174,7 +174,7 @@ option{background:#19191b;color:var(--text)}
 .st.failed i{background:var(--bad)}
 @keyframes pulse{50%{opacity:.3}}
 .meta{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.st + .meta::before{content:"·";margin-inline-end:8px;color:var(--faint)}
+.st::after{content:"·";margin-inline-start:2px;color:var(--faint);font-weight:400}  /* on the status, so it follows the window direction */
 /* progress track: while downloading, every connection fills its own piece of the file */
 .track{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
 .track[hidden]{display:none}
@@ -260,11 +260,11 @@ canvas{display:block;width:100%}
 .dbtns button:disabled{opacity:.35;cursor:default}
 
 /* ---------- toasts / overlays ---------- */
-.toasts{position:fixed;inset-inline-end:26px;top:92px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.toasts{position:fixed;inset-inline-end:26px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:40}
 .toast{min-width:280px;max-width:380px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line-2);display:flex;gap:11px;align-items:flex-start;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);animation:tin .4s var(--spring)}
 .toast.out{animation:tout .3s var(--ease) forwards}
-@keyframes tin{from{opacity:0;transform:translateY(-10px) scale(.95)}}
-@keyframes tout{to{opacity:0;transform:translateY(-8px) scale(.97)}}
+@keyframes tin{from{opacity:0;transform:translateY(10px) scale(.95)}}
+@keyframes tout{to{opacity:0;transform:translateY(8px) scale(.97)}}
 .toast .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;}
 @keyframes ring{from{box-shadow:0 0 0 0 rgba(255,255,255,.35)}to{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 .toast b{display:block;font-size:13px}
@@ -291,7 +291,7 @@ canvas{display:block;width:100%}
 .mhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .mhead b{font-size:15px}.mhead .x{margin-inline-start:auto}
 .vinfo{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
-.vthumb{width:176px;height:99px;border-radius:10px;object-fit:cover;background:#111522;flex:none;border:1px solid var(--line)}
+.vthumb{width:176px;height:99px;border-radius:10px;object-fit:cover;background:var(--raised);flex:none;border:1px solid var(--line)}
 .vmeta{min-width:0}
 .vmeta .vt{font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;user-select:text}
 .vmeta .vs{color:var(--muted);font-size:13px;margin-top:6px}

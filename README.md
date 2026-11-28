@@ -1,4 +1,4 @@
-# fastgrab ⚡
+# <img src="assets/icon-256.png" width="34" alt=""> FastGrab
 
 [![tests](https://github.com/mohamad-mhajna/fastgrab/actions/workflows/tests.yml/badge.svg)](https://github.com/mohamad-mhajna/fastgrab/actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -84,7 +84,7 @@ python -m unittest discover -s tests -v
 | `test_features` (11) | scheduler, when-done countdown, settings and languages, extension pairing key and cookies |
 | `test_tray` (13) | closing the window keeps downloading, one window at a time, Pause all / Resume all; on Windows the real tray icon, notifications and keep-awake |
 | `test_update` (5) | verified yt-dlp updates with fallback; a full self-update and restart; no update offered before its files are uploaded |
-| `ui_e2e.py` (41) | the window in a real Chrome: filters and search, per-connection progress in each row, plain-language errors, the details panel, stats, the empty screen, and the update popup end to end (Later, Update now, Arabic layout) |
+| `ui_e2e.py` (44) | the window in a real Chrome: filters and search, per-connection progress in each row, plain-language errors, the details panel, stats, the empty screen, the bundled fonts, and the update popup end to end (Later, Update now, Arabic layout) |
 | `extension_e2e.py` (13) | the extension in a real Chrome: catching downloads, cookies, right-click menu, fallback when FastGrab is closed |
 
 </details>
